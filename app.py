@@ -1,29 +1,66 @@
 import streamlit as st
-st.set_page_config(page_title="Smart Code Reviewer AI", layout="centered")
-st.title("Smart Code Reviewer AI")
-st.caption("Get instant feedback on your code with our AI-powered code reviewer. Simply paste your code below and receive suggestions for improvement, best practices, and potential issues.")
+import time
+
+# Set page to wide to use the full screen
+st.set_page_config(page_title="Smart Code Reviewer AI", layout="wide")
+
+# --- SIDEBAR: Configuration ---
+with st.sidebar:
+    st.title("🛠️ Settings")
+    languages = ["Python", "JavaScript", "Java", "C++", "C", "Go"]
+    selected_language = st.selectbox("Select Language", languages)
+    
+    st.markdown("---")
+    st.markdown("### How it works")
+    st.caption("1. Paste your code snippet.")
+    st.caption("2. AI analyzes logic & efficiency.")
+    st.caption("3. Get a structured score & tips.")
+
+# --- MAIN BODY: Header ---
+st.title("🛡️ Smart Code Reviewer AI")
+st.markdown("Improve code quality and learn efficiently with instant AI feedback.")
 st.markdown("---")
 
-st.subheader("Input Your Code")
-code_input = st.text_area("Paste your code here:", height=300)
-languages = ["Python", "JavaScript", "Java", "C++", "C", "R", "Go", "PHP", "Swift", "Kotlin"]
-selected_language = st.selectbox("Select the programming language:", languages)
+# --- LAYOUT: Two Columns ---
+col_input, col_output = st.columns([1, 1], gap="large")
 
-st.markdown("---")
+with col_input:
+    st.subheader("📝 Input Workspace")
+    code_input = st.text_area("Paste your code here:", height=400, placeholder="Enter your code to begin...")
+    review_button = st.button("🚀 Analyze Code", use_container_width=True)
 
-review_button = st.button("Review Code")
-st.markdown("---")
+with col_output:
+    st.subheader("📊 Review Dashboard")
+    
+    if review_button:
+        if not code_input.strip():
+            st.warning("Please enter some code to review.")
+        else:
+            # 1. Pipeline Theater
+            with st.status("Reviewing Code...", expanded=True) as status:
+                st.write("Fetching AI Review Engine...")
+                time.sleep(0.6)
+                st.write("Calculating Scoring Module...")
+                time.sleep(0.6)
+                status.update(label="Review Complete!", state="complete", expanded=False)
 
-if review_button:
-    if code_input.strip() == "":
-        st.warning("Please enter some code to review.")
+            # 2. Visual Metrics (The Scoring Module)
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Quality Score", "8/10", "Excellent")
+            m2.metric("Complexity", "Low", "Good")
+            m3.metric("Bugs", "1 Found", "-1", delta_color="inverse")
+
+            # 3. Structured Feedback Tabs
+            tab1, tab2, tab3 = st.tabs(["⚡ Issues", "💡 Suggestions", "📖 Code View"])
+            
+            with tab1:
+                st.error("**Bugs:** Potential indentation error at Line 12.")
+            with tab2:
+                st.info("**Optimization:** Consider using a generator for large datasets.")
+                st.success("**Readability:** Variable naming is clear and descriptive.")
+            with tab3:
+                # Shows the user's code with proper highlighting
+                st.code(code_input, language=selected_language.lower())
     else:
-        st.subheader("AI Code Review Feedback:")
-
-        #Placeholder
-
-        st.error("⚠️ Bugs:\n- Possible syntax/indentation issue")
-        st.info("💡 Suggestions:\n- Improve variable naming\n- Add comments for clarity")
-        st.success("🚀 Optimization:\n- Reduce unnecessary loops")
-        st.write("📖 Readability:\n- Code structure is decent but can be cleaner")
-        st.success("✅ Final Score: **8/10**")
+        # Placeholder when no code is reviewed yet
+        st.info("Results will appear here once you click 'Analyze Code'.")
